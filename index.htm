@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Now: The Amazing Spider-Man</title>
+    <link href="Watch%20Now_%20The%20Amazing%20Spider-Man_files/css2.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #0c0c1f 0%, #1a1a3a 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            position: relative;
+            z-index: 10;
+            transform-style: preserve-3d;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #e23636;
+            text-shadow: 0 0 10px rgba(226, 54, 54, 0.5);
+            letter-spacing: 1px;
+            transform: translateZ(20px);
+        }
+        
+        .logo span {
+            color: #fff;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: #e23636;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #e23636;
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 80px 0;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+        
+        .spider-logo {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 0 15px rgba(226, 54, 54, 0.7));
+            animation: pulse 2s infinite;
+            transform: translateZ(30px);
+        }
+        
+        h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            transform: translateZ(25px);
+        }
+        
+        .subtitle {
+            font-size: 22px;
+            margin-bottom: 40px;
+            max-width: 600px;
+            line-height: 1.6;
+            transform: translateZ(20px);
+        }
+        
+        .watch-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #e23636, #ff6161);
+            color: white;
+            padding: 16px 40px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 10px 20px rgba(226, 54, 54, 0.4);
+            transition: all 0.3s;
+            transform: translateZ(40px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .watch-btn:hover {
+            transform: translateY(-5px) translateZ(40px);
+            box-shadow: 0 15px 25px rgba(226, 54, 54, 0.5);
+        }
+        
+        .watch-btn:active {
+            transform: translateY(0) translateZ(40px);
+        }
+        
+        .watch-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .watch-btn:hover::before {
+            left: 100%;
+        }
+        
+        .movie-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 60px 0;
+            flex-wrap: wrap;
+            transform-style: preserve-3d;
+        }
+        
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            width: 280px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+            transform: translateZ(15px);
+        }
+        
+        .info-card:hover {
+            transform: translateY(-10px) translateZ(15px);
+        }
+        
+        .info-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #e23636;
+        }
+        
+        .info-card p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 60px 0;
+            transform-style: preserve-3d;
+        }
+        
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            height: 200px;
+            transform: translateZ(10px);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px) translateZ(10px);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            transform-style: preserve-3d;
+        }
+        
+        .web-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        .web-line {
+            position: absolute;
+            background: rgba(226, 54, 54, 0.1);
+            transform-origin: 0 0;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1) translateZ(30px);
+                filter: drop-shadow(0 0 15px rgba(226, 54, 54, 0.7));
+            }
+            50% {
+                transform: scale(1.05) translateZ(30px);
+                filter: drop-shadow(0 0 20px rgba(226, 54, 54, 0.9));
+            }
+            100% {
+                transform: scale(1) translateZ(30px);
+                filter: drop-shadow(0 0 15px rgba(226, 54, 54, 0.7));
+            }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateZ(20px);
+            }
+            50% {
+                transform: translateY(-10px) translateZ(20px);
+            }
+            100% {
+                transform: translateY(0) translateZ(20px);
+            }
+        }
+        
+        .floating {
+            animation: float 5s infinite ease-in-out;
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            h1 {
+                font-size: 36px;
+            }
+            
+            .subtitle {
+                font-size: 18px;
+            }
+            
+            .movie-info {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="web-effect" id="webEffect"><div class="web-line" style="width: 152.501px; height: 1px; left: 813.74px; top: 697.176px; transform: rotate(-146.651deg);"></div><div class="web-line" style="width: 260.487px; height: 1px; left: 782.665px; top: 312.49px; transform: rotate(-136.759deg);"></div><div class="web-line" style="width: 216.046px; height: 1px; left: 845.589px; top: 239.947px; transform: rotate(63.0056deg);"></div><div class="web-line" style="width: 223.866px; height: 1px; left: 102.469px; top: 551.073px; transform: rotate(134.694deg);"></div><div class="web-line" style="width: 19.7024px; height: 1px; left: 1048.57px; top: 300.386px; transform: rotate(-9.061deg);"></div><div class="web-line" style="width: 167.133px; height: 1px; left: 793.229px; top: 716.254px; transform: rotate(-3.13883deg);"></div><div class="web-line" style="width: 229.242px; height: 1px; left: 35.5252px; top: 604.719px; transform: rotate(122.65deg);"></div><div class="web-line" style="width: 200.268px; height: 1px; left: 663.004px; top: 710.021px; transform: rotate(-130.465deg);"></div><div class="web-line" style="width: 101.276px; height: 1px; left: 610.454px; top: 356.848px; transform: rotate(-99.4321deg);"></div><div class="web-line" style="width: 198.178px; height: 1px; left: 298.111px; top: 528.568px; transform: rotate(149.259deg);"></div><div class="web-line" style="width: 84.1642px; height: 1px; left: 1092.38px; top: 177.39px; transform: rotate(-168.042deg);"></div><div class="web-line" style="width: 84.9434px; height: 1px; left: 711.352px; top: 345.457px; transform: rotate(-60.9467deg);"></div><div class="web-line" style="width: 243.275px; height: 1px; left: 901.341px; top: 259.112px; transform: rotate(-37.8872deg);"></div><div class="web-line" style="width: 85.6358px; height: 1px; left: 1113px; top: 450.331px; transform: rotate(-88.6561deg);"></div><div class="web-line" style="width: 174.095px; height: 1px; left: 1130.29px; top: 226.711px; transform: rotate(168.433deg);"></div><div class="web-line" style="width: 192.259px; height: 1px; left: 293.571px; top: 603.939px; transform: rotate(73.3915deg);"></div><div class="web-line" style="width: 84.8534px; height: 1px; left: 1132.15px; top: 35.193px; transform: rotate(147.943deg);"></div><div class="web-line" style="width: 213.243px; height: 1px; left: 327.708px; top: 643.348px; transform: rotate(42.135deg);"></div><div class="web-line" style="width: 167.402px; height: 1px; left: 829.177px; top: 137.567px; transform: rotate(-122.057deg);"></div><div class="web-line" style="width: 169.114px; height: 1px; left: 259.607px; top: 402.271px; transform: rotate(-110.041deg);"></div></div>
+    
+    <div class="container">
+        <header style="transform: translateX(-4.52px) translateY(-0.58px);">
+            <div class="logo">Spider<span>Flix</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Movies</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <section class="hero" style="transform: translateX(-4.52px) translateY(-0.58px);">
+            <svg class="spider-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="40" fill="#e23636"></circle>
+                <path d="M50 20 L50 80 M30 50 L70 50 M35 35 L65 65 M65 35 L35 65" stroke="white" stroke-width="5"></path>
+            </svg>
+            <h1>Watch Now: The Amazing Spider-Man</h1>
+            <p class="subtitle">Experience the thrilling adventure of 
+Peter Parker as he swings through New York City, fighting crime and 
+facing his greatest challenges.</p>
+            <a href="https://web6.topcinema.cam/%D9%81%D9%8A%D9%84%D9%85-the-amazing-spider-man-2012-%D9%85%D8%AA%D8%B1%D8%AC%D9%85-%D8%A7%D9%88%D9%86-%D9%84%D8%A7%D9%8A%D9%86/watch/" class="watch-btn">WATCH NOW</a>
+        </section>
+        
+        <div class="movie-info" style="transform: translateX(-4.52px) translateY(-0.58px);">
+            <div class="info-card floating">
+                <h3>Action-Packed</h3>
+                <p>Thrilling web-slinging action and spectacular visual effects that will keep you on the edge of your seat.</p>
+            </div>
+            <div class="info-card floating" style="animation-delay: 1s;">
+                <h3>Emotional Story</h3>
+                <p>Follow Peter Parker's journey as he balances high school life with his responsibilities as a superhero.</p>
+            </div>
+            <div class="info-card floating" style="animation-delay: 2s;">
+                <h3>Critical Acclaim</h3>
+                <p>Rated 4.5/5 by critics and audiences alike. A must-watch for all Spider-Man fans.</p>
+            </div>
+        </div>
+        
+        <div class="gallery" style="transform: translateX(-4.52px) translateY(-0.58px);">
+            <div class="gallery-item">
+                <img src="Watch%20Now_%20The%20Amazing%20Spider-Man_files/52831c09-597c-460a-99c1-7611a2d92ffc.png" alt="Spider-Man swinging between skyscrapers in New York City">
+            </div>
+            <div class="gallery-item">
+                <img src="Watch%20Now_%20The%20Amazing%20Spider-Man_files/2ced029b-6b6b-4124-a1b4-17d845e6cdde.png" alt="Spider-Man battling the Lizard villain on a rooftop">
+            </div>
+            <div class="gallery-item">
+                <img src="Watch%20Now_%20The%20Amazing%20Spider-Man_files/335befdb-4bf3-4f7c-8ec9-a800b1f77efa.png" alt="Peter Parker and Gwen Stacy sharing a romantic moment">
+            </div>
+            <div class="gallery-item">
+                <img src="Watch%20Now_%20The%20Amazing%20Spider-Man_files/4b0c833b-0b3c-46d7-978d-9262809c7b3b.png" alt="Close-up of Spider-Man's detailed red and blue costume">
+            </div>
+        </div>
+        
+        <footer style="transform: translateX(-4.52px) translateY(-0.58px);">
+            <p>© 2023 SpiderFlix. All rights reserved.</p>
+            <p>The Amazing Spider-Man is a trademark of Marvel Comics.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create web effect
+        function createWebEffect() {
+            const webEffect = document.getElementById('webEffect');
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            
+            // Clear previous web lines
+            webEffect.innerHTML = '';
+            
+            // Create web lines
+            for (let i = 0; i < 20; i++) {
+                const line = document.createElement('div');
+                line.className = 'web-line';
+                
+                // Random start and end points
+                const startX = Math.random() * width;
+                const startY = Math.random() * height;
+                const endX = startX + (Math.random() * 400 - 200);
+                const endY = startY + (Math.random() * 400 - 200);
+                
+                // Calculate length and angle
+                const length = Math.sqrt(Math.pow(endX - startX, 2) + Math.pow(endY - startY, 2));
+                const angle = Math.atan2(endY - startY, endX - startX) * 180 / Math.PI;
+                
+                // Set line styles
+                line.style.width = `${length}px`;
+                line.style.height = '1px';
+                line.style.left = `${startX}px`;
+                line.style.top = `${startY}px`;
+                line.style.transform = `rotate(${angle}deg)`;
+                
+                webEffect.appendChild(line);
+            }
+        }
+        
+        // Initialize web effect
+        createWebEffect();
+        window.addEventListener('resize', createWebEffect);
+        
+        // Add 3D mousemove effect
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) / 25;
+            const moveY = (e.clientY - window.innerHeight / 2) / 25;
+            
+            const elements = document.querySelectorAll('header, .hero, .movie-info, .gallery, footer');
+            elements.forEach(element => {
+                element.style.transform = `translateX(${moveX}px) translateY(${moveY}px)`;
+            });
+        });
+    </script>
+
+</body></html>
